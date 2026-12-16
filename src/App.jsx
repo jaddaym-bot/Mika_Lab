@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Gamepad2, Users, Plus, ArrowRight, Zap, ShieldCheck, Radio, Copy, Check, LogOut } from 'lucide-react';
-import { supabase, isConfigured } from './lib/supabase.js';
+import { supabase, isConfigured } from './supabase.js';
 
 export default function App() {
   const [roomCode,setRoomCode]=useState(''),[playerName,setPlayerName]=useState(''),[notice,setNotice]=useState('');
