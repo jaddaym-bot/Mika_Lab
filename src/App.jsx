@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Gamepad2, Users, Plus, ArrowRight, Zap, ShieldCheck, Radio, Copy, Check, LogOut } from 'lucide-react';
 import { supabase, isConfigured } from './supabase.js';
 
