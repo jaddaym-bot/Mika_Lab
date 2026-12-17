@@ -54,3 +54,19 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
 .uno-board .uno-pile button:disabled{opacity:.42}
 .uno-board .turn-note{font-size:14px;font-weight:600}
 @media(max-width:420px){.uno-board .uno-discard{width:102px;height:150px}.uno-board .hand-card{height:108px;flex-basis:66px;width:66px}.uno-board .uno-card>strong{font-size:48px}}
+
+/* Placar UNO e cartas responsivas sem rolagem horizontal */
+.uno-scoreboard{margin:12px 0 14px;padding:10px;border:1px solid #f5e77caa;border-radius:14px;background:#145b2caa}
+.uno-score-title{text-align:center;font-size:10px;font-weight:900;letter-spacing:1.4px;color:#fff5b2;margin-bottom:8px}
+.uno-score-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:6px}
+.uno-score-player{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border:1px solid #ffffff35;border-radius:9px;background:#083d26aa;color:#fff}
+.uno-score-player.you{border-color:#fff3a0;background:#ffffff20}
+.uno-score-player b{max-width:100%;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uno-score-player strong{font:900 23px/1 'Space Grotesk';color:#fff5a6}
+.uno-score-player small{font-size:8px;color:#e5f6d2}
+.uno-board .hand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;overflow:visible;min-width:0;width:100%;padding:10px 6px 12px;margin:12px 0 0;border:4px solid #fff1b2;border-radius:18px;background:linear-gradient(180deg,#f8e77c,#e8c94b);box-shadow:0 4px 0 #9d8129}
+.uno-board .hand-card{box-sizing:border-box;width:100%;min-width:0;height:clamp(76px,25vw,112px);flex:none;padding:5px 2px;border-width:2px;border-radius:9px;transform:none!important}
+.uno-board .hand-card>small{font-size:clamp(6px,1.8vw,9px);white-space:nowrap;overflow:hidden;max-width:100%;align-self:center}
+.uno-board .hand-card>strong{font-size:clamp(22px,7vw,43px);letter-spacing:-1px}
+.uno-board .hand-card>strong::before{width:88%;height:58%;left:6%;top:21%;border-width:1px}
+@media(max-width:380px){.uno-board{padding:9px}.uno-board .hand{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:8px 4px}.uno-board .hand-card{height:78px;border-radius:7px}.uno-board .hand-card>strong{font-size:clamp(19px,6.5vw,26px)}.uno-score-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
