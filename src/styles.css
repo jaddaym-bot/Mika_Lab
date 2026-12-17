@@ -554,3 +554,59 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
  .uno-board .hand{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
  .uno-board .hand-card{max-width:92px;height:136px}
 }
+
+
+/* Seleção de jogos: cards ilustrados, com hierarquia visual e toque confortável */
+.selection-panel{padding:20px 16px 22px;background:linear-gradient(160deg,#171f30 0%,#101725 100%);border:1px solid #ffffff20;border-radius:20px;box-shadow:0 16px 36px #0003}
+.selection-panel>h2:first-child{font-size:24px;letter-spacing:-.5px;margin-bottom:9px}
+.selection-panel>.selection-sub{font-size:13px;line-height:1.55;margin-bottom:18px}
+.game-option{
+ display:grid;
+ grid-template-columns:82px minmax(0,1fr);
+ grid-template-rows:auto auto;
+ align-items:center;
+ gap:10px 14px;
+ width:100%;
+ min-height:122px;
+ margin:12px 0 0;
+ padding:12px;
+ border:1px solid #ffffff20;
+ border-radius:17px;
+ background:linear-gradient(120deg,#ffffff0d,#ffffff04);
+ color:#f5f6fb;
+ text-align:left;
+ cursor:pointer;
+ transition:border-color .18s,transform .18s,background .18s;
+}
+.game-option:active{transform:scale(.985)}
+.game-option:hover{border-color:#a3ff4f99;background:#a3ff4f0c}
+.game-art{
+ grid-column:1;grid-row:1/3;
+ width:82px;height:94px;border-radius:13px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+ border:1px solid #ffffff35;
+ box-shadow:inset 0 1px #ffffff35,0 8px 16px #0003;
+}
+.game-emoji{font-size:39px;line-height:1;filter:drop-shadow(0 4px 4px #0005)}
+.game-art>small{font-size:8px;font-weight:900;letter-spacing:1.2px;color:#fff;opacity:.9}
+.game-option-a_bomba .game-art{background:radial-gradient(circle at 50% 25%,#ff9b5d,#d83c53 58%,#67264d)}
+.game-option-uno_like .game-art{background:radial-gradient(circle at 50% 25%,#ffdf69,#d63b3b 58%,#81252e)}
+.game-option-sinuca .game-art{background:radial-gradient(circle at 50% 25%,#6be2a2,#168b69 58%,#07513e)}
+.game-option-domino .game-art{background:radial-gradient(circle at 50% 25%,#e4c98e,#987044 58%,#513720)}
+.game-copy{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.game-copy strong{font:700 16px 'Space Grotesk';font-size:16px;line-height:1.2;color:#fff}
+.game-copy small{font-size:11px;line-height:1.45;color:#b7c1d3}
+.game-copy em{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.5px;color:#a3ff4f;margin-top:2px}
+.game-choose{
+ grid-column:2;grid-row:2;justify-self:start;
+ display:flex;align-items:center;gap:8px;
+ padding:7px 12px;border-radius:9px;
+ background:#a3ff4f;color:#14200e;font-size:11px;font-weight:900;
+}
+.game-choose b{font-size:17px;line-height:10px}
+@media(min-width:600px){
+ .game-option{grid-template-columns:92px minmax(0,1fr);min-height:132px;padding:15px}
+ .game-art{width:92px;height:100px}
+ .game-copy strong{font-size:18px}
+ .game-copy small{font-size:12px}
+}
