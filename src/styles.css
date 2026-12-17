@@ -680,3 +680,84 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
  .uno-board{width:100%;padding:12px;border-width:4px}
  .uno-board .hand-card{flex-basis:calc((100% - 24px)/4);width:calc((100% - 24px)/4);max-width:82px;height:112px}
 }
+
+
+/* Bomba: grade quadrada preenchida e paleta neon variada */
+.bomb-field{position:relative;overflow:hidden}
+.bomb-number-field{
+ width:100%;
+ aspect-ratio:1/1;
+ grid-auto-rows:minmax(0,1fr);
+ align-items:stretch;
+ justify-items:stretch;
+ gap:clamp(2px,.65vw,7px);
+ padding:clamp(3px,1vw,9px);
+ box-sizing:border-box;
+}
+.bomb-number{
+ min-width:0;
+ min-height:0;
+ width:100%;
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:0;
+ border:1px solid #ffffff0d;
+ border-radius:clamp(4px,1vw,9px);
+ background:linear-gradient(145deg,#ffffff0b,#ffffff02);
+ font-weight:800;
+ line-height:1;
+ font-variant-numeric:tabular-nums;
+}
+.bomb-number:disabled{opacity:.62}
+.bomb-number:enabled:active{transform:scale(.88);background:#ffffff22}
+.bomb-winner-overlay{
+ position:absolute;
+ z-index:10;
+ inset:42px 10px 12px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:12px;
+ border-radius:18px;
+ background:#080a18c9;
+ backdrop-filter:blur(7px);
+ -webkit-backdrop-filter:blur(7px);
+}
+.bomb-winner-card{
+ width:min(100%,390px);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:8px;
+ padding:clamp(18px,5vw,30px) 14px;
+ border:2px solid #b8ff52;
+ border-radius:22px;
+ background:radial-gradient(circle at 50% 0%,#a3ff4f33,transparent 55%),linear-gradient(145deg,#182b27,#101426 75%);
+ box-shadow:0 0 28px #a3ff4f55,0 16px 40px #000a,inset 0 1px #ffffff30;
+ text-align:center;
+ animation:bombWinnerPop .38s cubic-bezier(.2,.9,.25,1.2) both;
+}
+.bomb-winner-cup{font-size:clamp(42px,12vw,68px);line-height:1;filter:drop-shadow(0 0 14px #ffd85b99)}
+.bomb-winner-card small{font-size:10px;font-weight:900;letter-spacing:3px;color:#c4d5c2}
+.bomb-winner-card strong{font:900 clamp(26px,7vw,42px)/1.05 'Space Grotesk';color:#baff69;text-shadow:0 0 18px #a3ff4f88}
+.bomb-winner-card>b{font-size:clamp(20px,5vw,28px);color:#fff;overflow-wrap:anywhere}
+.bomb-winner-card em{font-style:normal;font-size:12px;color:#ff9bd4}
+@keyframes bombWinnerPop{from{opacity:0;transform:scale(.78) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.bomb-end-actions{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.bomb-end-actions .ready-button{width:100%;min-height:62px;font-size:clamp(16px,4vw,20px)}
+.bomb-back-selection{
+ width:100%;min-height:58px;padding:14px 18px;
+ border:1px solid #a3ff4f88;border-radius:14px;
+ background:linear-gradient(120deg,#a3ff4f18,#5adf9b12);
+ color:#baff79;font-size:16px;font-weight:900;
+ cursor:pointer;box-shadow:inset 0 1px #ffffff20;
+}
+.bomb-back-selection:disabled{opacity:.5}
+@media(max-width:420px){
+ .bomb-number-field{gap:2px;padding:2px}
+ .bomb-winner-overlay{inset:38px 7px 8px;padding:7px}
+ .bomb-winner-card{padding:18px 10px;gap:7px}
+}
+@media(prefers-reduced-motion:reduce){.bomb-winner-card{animation:none}}
