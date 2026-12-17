@@ -1005,3 +1005,9 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
   .uno-board .hand{gap:12px 10px !important}
   .uno-board .hand-card{max-width:88px}
 }
+
+
+/* Tower Blocks: queda do andar ao confirmar a posição, sem alterar o visual base */
+.tower-suspended-floor.tower-dropping{animation:towerDropFall .52s cubic-bezier(.22,.68,.25,1) forwards!important;pointer-events:none}
+@keyframes towerDropFall{0%{top:22%;opacity:1}72%{top:72%;opacity:1}100%{top:78%;opacity:.92}}
+.tower-drop-button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
