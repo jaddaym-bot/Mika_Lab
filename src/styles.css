@@ -761,3 +761,60 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
  .bomb-winner-card{padding:18px 10px;gap:7px}
 }
 @media(prefers-reduced-motion:reduce){.bomb-winner-card{animation:none}}
+
+
+/* Tower Blocks — multiplayer construction arena */
+.game-option-tower_blocks .art-tower{position:relative;display:block;width:100%;height:100%;min-height:90px;background:linear-gradient(145deg,#75d7ff,#193d70 68%,#101a36);border-radius:15px;overflow:hidden}
+.art-tower:before{content:"";position:absolute;inset:auto 0 0;height:32%;background:linear-gradient(90deg,#152e50,#294b70)}
+.art-tower i{position:absolute;bottom:20%;left:35%;width:30%;height:58%;background:linear-gradient(90deg,#d7edff,#6ca8db 48%,#f5d98c);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);box-shadow:0 0 15px #fff8}
+.art-tower b{position:absolute;bottom:20%;left:42%;width:16%;height:46%;background:repeating-linear-gradient(0deg,#173c66 0 7px,#b8e8ff 8px 12px)}
+.art-tower em{position:absolute;left:50%;top:6%;height:32%;width:2px;background:#ffe18a}
+.art-tower strong{position:absolute;left:35%;top:5%;width:42%;height:3px;background:#ffe18a;box-shadow:0 0 6px #ffe18a}
+.tower-board{width:100%;max-width:760px;margin-inline:auto;padding:clamp(14px,3vw,24px);overflow:hidden}
+.tower-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#d7eaff;font-weight:900;letter-spacing:1px;font-size:clamp(12px,3vw,17px)}
+.tower-heading b{font-size:10px;letter-spacing:1.5px;color:#a3ff4f}
+.tower-rivals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
+.tower-rival{min-width:0;padding:9px 7px;border:1px solid #74cfff35;border-radius:12px;background:linear-gradient(145deg,#1d3652,#111a2d);display:flex;flex-direction:column;gap:3px}
+.tower-rival b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.tower-rival strong{font-size:21px;color:#a3ff4f}
+.tower-rival strong small{font-size:10px;color:#b8c5d5}
+.tower-rival span{font-size:10px;color:#aebbd0}
+.tower-rival.fallen{opacity:.55;filter:grayscale(.8);border-color:#ff628655}
+.tower-scene{height:clamp(330px,62vw,510px);position:relative;overflow:hidden;border-radius:20px;border:1px solid #74cfff55;background:linear-gradient(180deg,#142b53 0%,#357db2 54%,#f3b66f 100%);isolation:isolate}
+.tower-city-glow{position:absolute;inset:45% -15% -20%;background:radial-gradient(ellipse at 50% 15%,#ffe3a5aa,transparent 65%)}
+.tower-cloud{position:absolute;height:17px;width:90px;border-radius:50%;background:#ffffff30;filter:blur(7px)}
+.cloud-one{top:22%;left:9%}.cloud-two{top:35%;right:7%;transform:scale(1.3)}
+.tower-crane{position:absolute;right:8%;top:5%;width:44%;height:35%;border-top:5px solid #ffdc83;transform:skewY(-2deg);opacity:.9}
+.tower-crane:before{content:"";position:absolute;right:12%;top:0;width:5px;height:100%;background:#ffdc83}
+.tower-crane:after{content:"";position:absolute;right:12%;top:0;width:5px;height:80%;background:repeating-linear-gradient(0deg,#ffdc83 0 8px,transparent 9px 15px)}
+.tower-crane i{position:absolute;left:7%;top:0;width:5px;height:100%;background:#ffdc83}
+.tower-crane b{position:absolute;right:12%;top:70%;height:28%;width:2px;background:#fff4c4}
+.tower-crane em{position:absolute;right:calc(12% - 6px);top:96%;width:14px;height:9px;border:2px solid #fff4c4;border-top:0;border-radius:0 0 8px 8px}
+.tower-building-wrap{position:absolute;left:50%;bottom:29px;transform:translateX(-50%);width:min(66%,300px);height:67%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.tower-building{width:var(--tower-width,100%);max-width:100%;min-width:34%;display:flex;flex-direction:column-reverse;align-items:stretch;gap:2px;transition:width .25s ease;position:relative}
+.tower-floor,.tower-moving-floor{height:clamp(18px,4.3vw,28px);min-height:18px;position:relative;background:linear-gradient(180deg,#f6d49b,#bb7950 48%,#754a3f);border:2px solid #ffe0a5;border-radius:3px;box-shadow:0 3px 0 #4c3942,0 0 9px #ffe1a455;overflow:hidden}
+.tower-floor i,.tower-moving-floor i{position:absolute;inset:3px 5px 35%;background:repeating-linear-gradient(90deg,#183e61 0 9px,#b6e8ff 10px 14px);opacity:.95}
+.tower-floor span,.tower-moving-floor span{position:absolute;left:0;right:0;bottom:0;height:25%;background:#f7bd72}
+.tower-floor b,.tower-moving-floor b{position:absolute;left:45%;top:0;width:10%;height:100%;background:#fff4c7aa}
+.tower-moving-floor{position:absolute;bottom:calc(100% + 12px);transform:translateX(-50%);height:clamp(20px,4.8vw,30px);z-index:4;box-shadow:0 0 18px #fff8;animation:towerSway 1.04s ease-in-out infinite alternate}
+.tower-foundation{height:24px;width:112%;background:linear-gradient(90deg,#596c80,#e0c39b,#596c80);border-radius:4px 4px 10px 10px;box-shadow:0 8px 0 #1b2838;display:grid;place-items:center;color:#213247;font-size:8px;font-weight:900;letter-spacing:2px}
+.tower-scene-caption{position:absolute;left:14px;bottom:13px;display:flex;align-items:baseline;gap:7px;color:#eaf6ff;text-shadow:0 2px 5px #122}
+.tower-scene-caption strong{font-size:36px;color:#fff;font-weight:900}
+.tower-scene-caption span{font-size:9px;letter-spacing:1.5px}
+.tower-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
+.tower-stats>div{padding:10px 6px;border-radius:12px;background:#111d31;border:1px solid #ffffff18;text-align:center}
+.tower-stats small{display:block;color:#aab9d0;font-size:9px;letter-spacing:1px}
+.tower-stats strong{display:block;margin-top:4px;color:#b9ff70;font-size:18px}
+.tower-drop-button{width:100%;min-height:62px;border:0;border-radius:15px;background:linear-gradient(110deg,#b9ff59,#65e99a);color:#102018;font-size:clamp(17px,4vw,21px);font-weight:1000;letter-spacing:.6px;box-shadow:0 6px 0 #397c4a,0 12px 25px #6eff8a2c;cursor:pointer}
+.tower-drop-button:disabled{opacity:.55}
+.tower-lost-panel,.tower-winner-panel{margin-top:14px;padding:20px;border-radius:16px;text-align:center;background:linear-gradient(145deg,#341b37,#151a31);border:1px solid #ff6b9b88;display:flex;flex-direction:column;gap:8px}
+.tower-lost-panel strong{font-size:23px;color:#ff8db4}
+.tower-lost-panel span{color:#d5d9e6;font-size:13px}
+.tower-winner-panel{border-color:#b9ff70;background:linear-gradient(145deg,#243f36,#17233a);box-shadow:0 0 25px #a3ff4f30}
+.tower-winner-panel>span{font-size:54px}
+.tower-winner-panel small{letter-spacing:2px;color:#d4e7c6;font-size:10px}
+.tower-winner-panel strong{font-size:clamp(25px,7vw,38px);color:#baff69}
+.tower-winner-panel p{margin:0;color:#e2e9e4;font-size:13px}
+.tower-end-actions{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+@keyframes towerSway{from{transform:translateX(calc(-50% - 36px))}to{transform:translateX(calc(-50% + 36px))}}
+@media(max-width:420px){.tower-rivals{gap:5px}.tower-rival{padding:8px 5px}.tower-rival b{font-size:10px}.tower-scene{height:390px}.tower-building-wrap{width:72%}}
