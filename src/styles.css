@@ -377,3 +377,58 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
  }
  .domino-path-row .domino-tile.board-tile.domino-double .domino-face i{width:3.5px;height:3.5px}
 }
+
+
+/* Dominó em uma única linha: as novas pedras entram nas pontas */
+.domino-chain{
+ display:block;
+ width:100%;
+ min-height:100px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ padding:18px 8px;
+ box-sizing:border-box;
+ scrollbar-width:thin;
+}
+.domino-straight-row{
+ display:flex;
+ flex-flow:row nowrap;
+ align-items:center;
+ justify-content:center;
+ gap:3px;
+ width:max-content;
+ min-width:100%;
+ min-height:70px;
+ margin:0 auto;
+}
+.domino-straight-row .domino-tile.board-tile{
+ flex:0 0 43px;
+ width:43px;
+ min-width:43px;
+ max-width:43px;
+ height:28px;
+ display:flex;
+ flex-direction:row;
+ align-items:stretch;
+ padding:2px;
+ gap:0;
+}
+.domino-straight-row .domino-tile.board-tile .domino-face{flex:1;min-width:0}
+.domino-straight-row .domino-tile.board-tile .domino-divider{width:1px;height:100%;flex:0 0 1px}
+.domino-straight-row .domino-tile.board-tile.domino-double{
+ flex:0 0 29px;
+ width:29px;
+ min-width:29px;
+ max-width:29px;
+ height:48px;
+ flex-direction:column;
+}
+.domino-straight-row .domino-tile.board-tile.domino-double .domino-face{width:100%;height:50%;flex:1 1 50%}
+.domino-straight-row .domino-tile.board-tile.domino-double .domino-divider{width:100%;height:1px;flex:0 0 1px}
+.domino-straight-row .domino-tile.board-tile .domino-face i{width:4px;height:4px}
+@media(max-width:390px){
+ .domino-straight-row{justify-content:flex-start;min-width:max-content}
+ .domino-straight-row .domino-tile.board-tile{flex-basis:39px;width:39px;min-width:39px;max-width:39px}
+ .domino-straight-row .domino-tile.board-tile.domino-double{flex-basis:27px;width:27px;min-width:27px;max-width:27px;height:44px}
+ .domino-straight-row .domino-tile.board-tile .domino-face i{width:3.5px;height:3.5px}
+}
