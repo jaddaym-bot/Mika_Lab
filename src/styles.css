@@ -610,3 +610,36 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
  .game-copy strong{font-size:18px}
  .game-copy small{font-size:12px}
 }
+
+
+/* Ilustrações vivas dos jogos: arte em CSS com movimento sutil */
+.game-art{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s,filter .25s}
+.game-option:hover .game-art,.game-option:focus-visible .game-art{transform:scale(1.06) rotate(-2deg);filter:brightness(1.12)}
+.game-option:active .game-art{transform:scale(.94) rotate(2deg)}
+.game-art:after{content:"";position:absolute;inset:-35%;background:linear-gradient(115deg,transparent 38%,#ffffff26 49%,transparent 60%);transform:translateX(-85%) rotate(12deg);animation:gameShine 5s ease-in-out infinite;z-index:5;pointer-events:none}
+@keyframes gameShine{0%,65%{transform:translateX(-85%) rotate(12deg)}85%,100%{transform:translateX(85%) rotate(12deg)}}
+.game-art>small{position:absolute;bottom:7px;z-index:6}
+.art-bomb{position:absolute;top:12px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#697184,#252b3b 52%,#090e1a 75%);box-shadow:0 7px 12px #0008,inset -4px -5px 8px #0008,inset 2px 2px 5px #ffffff66;animation:bombPulse 1.7s ease-in-out infinite}
+.art-bomb:before{content:"";position:absolute;width:15px;height:9px;top:-5px;left:17px;border-radius:4px 4px 1px 1px;background:#d6b16d;transform:rotate(-18deg)}
+.art-bomb i{position:absolute;width:16px;height:12px;top:-13px;left:29px;border-top:3px dotted #ffe59b;border-radius:50%;transform:rotate(-30deg)}
+.art-bomb em{position:absolute;top:-20px;right:-8px;width:7px;height:7px;border-radius:50%;background:#fff3a6;box-shadow:0 0 12px 5px #ffcb54;animation:spark 1s infinite alternate}
+.art-bomb b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:27px;text-shadow:0 2px 4px #000}
+@keyframes bombPulse{50%{transform:scale(1.08);box-shadow:0 0 18px #ffb34799,inset -4px -5px 8px #0008}}
+@keyframes spark{to{transform:scale(.5);opacity:.35}}
+.game-option-a_bomba .game-art{background:radial-gradient(circle at 50% 45%,#ff9c54,#d83c53 58%,#67264d)}
+.art-uno{position:absolute;top:16px;left:22px;width:38px;height:52px;border:3px solid #fff;border-radius:8px;background:#e43e42;box-shadow:0 5px 8px #0008;transform:rotate(-15deg);animation:unoFloat 2.8s ease-in-out infinite}
+.art-uno:before{content:"";position:absolute;inset:5px 3px;border:2px solid #ffe36a;border-radius:50%;transform:rotate(-28deg);background:#245ed0}
+.art-uno i,.art-uno b,.art-uno em{position:absolute;z-index:2;color:#fff;font-style:normal;font-weight:1000;text-shadow:0 2px 3px #0008}
+.art-uno i{font-size:17px;top:3px;left:4px}.art-uno b{font-size:9px;top:22px;left:4px}.art-uno em{font-size:11px;bottom:2px;right:3px;color:#ffe36a}
+.art-uno:after{content:"";position:absolute;top:-5px;left:13px;width:38px;height:52px;border:2px solid #fff;border-radius:7px;background:#f0c52e;transform:rotate(28deg);z-index:-1;box-shadow:0 4px 8px #0006}
+.game-option-uno_like .game-art{background:radial-gradient(circle at 50% 25%,#ffdf69,#d63b3b 58%,#81252e)}
+@keyframes unoFloat{50%{transform:translateY(-5px) rotate(-9deg)}}
+.art-domino{position:absolute;top:16px;left:15px;width:62px;height:52px}
+.art-domino i,.art-domino em{position:absolute;width:25px;height:43px;border:2px solid #fff2c8;border-radius:5px;background:linear-gradient(135deg,#fff9dc,#d7c18b);box-shadow:0 4px 8px #0007;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.art-domino i{left:2px;transform:rotate(-12deg);animation:tileLeft 3s ease-in-out infinite}
+.art-domino em{right:2px;transform:rotate(12deg);animation:tileRight 3s ease-in-out infinite}
+.art-domino b{display:block;width:5px;height:5px;border-radius:50%;background:#24221d}
+.game-option-domino .game-art{background:radial-gradient(circle at 50% 25%,#e4c98e,#987044 58%,#513720)}
+@keyframes tileLeft{50%{transform:translate(-2px,-3px) rotate(-18deg)}}
+@keyframes tileRight{50%{transform:translate(2px,3px) rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){.game-art:after,.art-bomb,.art-bomb em,.art-uno,.art-domino i,.art-domino em{animation:none}}
