@@ -7,13 +7,13 @@ const PIP_LAYOUTS={0:[],1:[[50,50]],2:[[25,25],[75,75]],3:[[25,25],[50,50],[75,7
 function DominoFace({value}){return <span className="domino-face">{(PIP_LAYOUTS[value]||[]).map(([x,y],i)=><i key={i} style={{left:x+'%',top:y+'%'}} />)}</span>}
 function DominoTile({tile,board=false,vertical=false}){return <div className={'domino-tile '+(board?'board-tile ':'')+(board&&tile.a===tile.b?'domino-double ':'')+(vertical?'domino-vertical':'')}><DominoFace value={tile.a}/><span className="domino-divider"/><DominoFace value={tile.b}/></div>}
 function buildDominoLayout(board){
-  const cols=7, tileW=58, tileH=30, pitchX=tileW+2, pitchY=tileW;
+  const cols=6, tileW=58, tileH=30, pitchX=tileW+2, pitchY=tileW;
   return board.map((tile,index)=>{
     const row=Math.floor(index/cols), slot=index%cols, reverse=row%2===1;
     const corner=slot===cols-1;
     const col=reverse?cols-1-slot:slot;
     const vertical=(corner&&index<board.length-1)||tile.a===tile.b;
-    const x=5+col*15;
+    const x=5+col*18;
     const y=row*pitchY+(vertical?tileW/2:0);
     return {tile,index,x,y,vertical,corner,reverse};
   });
