@@ -853,3 +853,74 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
 .tower-scene-caption strong{font-size:clamp(26px,7vw,38px)}
 .tower-scene-caption span{font-size:8px}
 @media(min-width:700px){.tower-reference-scene{height:650px}.tower-construction{width:300px}.tower-suspended-floor{width:190px;height:104px}}
+
+
+/* Dominó: encaixe físico sem vãos entre pedras */
+.domino-felt{overflow:hidden}
+.domino-chain{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  width:100%;
+  min-height:150px;
+  padding:14px 4px;
+  overflow:hidden;
+}
+.domino-path-row{
+  position:relative;
+  display:flex;
+  flex-flow:row nowrap;
+  align-items:center;
+  justify-content:flex-start !important;
+  gap:0 !important;
+  width:max-content;
+  max-width:100%;
+  min-width:0;
+  min-height:58px;
+  margin:0 auto;
+}
+.domino-path-row.snake-reverse{flex-direction:row-reverse}
+.domino-path-row .domino-tile.board-tile{
+  flex:0 0 43px !important;
+  width:43px !important;
+  min-width:43px !important;
+  max-width:43px !important;
+  height:29px !important;
+  margin:0 !important;
+  border-radius:4px;
+  border-right-width:1px;
+  border-left-width:1px;
+}
+.domino-path-row .domino-tile.board-tile + .domino-tile.board-tile{margin-left:-1px !important}
+.domino-path-row .domino-tile.board-tile.domino-double{
+  flex:0 0 28px !important;
+  width:28px !important;
+  min-width:28px !important;
+  max-width:28px !important;
+  height:48px !important;
+  flex-direction:column !important;
+  margin:0 !important;
+}
+.domino-path-row .domino-tile.board-tile.domino-double + .domino-tile.board-tile{margin-left:-1px !important}
+.domino-path-row.snake-reverse .domino-tile.board-tile:not(.domino-double){transform:rotate(180deg)}
+.domino-path-row:before{content:none !important}
+.domino-path-row:after{
+  content:"";
+  position:absolute;
+  width:9px;height:9px;
+  bottom:-6px;right:-5px;
+  border-right:2px solid #f1d58e;
+  border-bottom:2px solid #f1d58e;
+  border-radius:0 0 4px 0;
+}
+.domino-path-row.snake-reverse:after{right:auto;left:-5px;transform:rotate(90deg)}
+.domino-chain .domino-empty-center{min-height:110px}
+@media(max-width:420px){
+ .domino-chain{gap:6px;padding:10px 2px}
+ .domino-path-row{min-height:50px}
+ .domino-path-row .domino-tile.board-tile{flex-basis:38px !important;width:38px !important;min-width:38px !important;max-width:38px !important;height:26px !important}
+ .domino-path-row .domino-tile.board-tile.domino-double{flex-basis:25px !important;width:25px !important;min-width:25px !important;max-width:25px !important;height:43px !important}
+ .domino-path-row .domino-tile.board-tile .domino-face i{width:3.5px;height:3.5px}
+}
