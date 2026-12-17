@@ -70,3 +70,36 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
 .uno-board .hand-card>strong{font-size:clamp(22px,7vw,43px);letter-spacing:-1px}
 .uno-board .hand-card>strong::before{width:88%;height:58%;left:6%;top:21%;border-width:1px}
 @media(max-width:380px){.uno-board{padding:9px}.uno-board .hand{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:8px 4px}.uno-board .hand-card{height:78px;border-radius:7px}.uno-board .hand-card>strong{font-size:clamp(19px,6.5vw,26px)}.uno-score-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Dominó clássico — feltro verde e peças de marfim */
+.domino-board{background:linear-gradient(145deg,#10251d,#0b1715);border:1px solid #c8a96b55;border-radius:20px;padding:14px;box-shadow:inset 0 0 35px #0008}
+.domino-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.domino-header>span{font-size:9px;font-weight:900;letter-spacing:1px;color:#f4d58c;padding:8px 10px;border:1px solid #c8a96b66;border-radius:20px}
+.domino-board .game-kicker{color:#e9ce91}
+.domino-score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+.domino-score>div,.domino-turns>div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:8px 4px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff09;color:#fff}
+.domino-score>div.active,.domino-turns>div.active{border-color:#f0d28a;background:#f0d28a18;box-shadow:0 0 12px #f0d28a22}
+.domino-score b,.domino-turns b{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.domino-score strong{font:800 20px 'Space Grotesk';color:#f4d58c}
+.domino-score small,.domino-turns span{font-size:8px;color:#c9c2b2}
+.domino-felt{min-height:220px;padding:16px 10px;border:10px solid #593c26;border-radius:18px;background:radial-gradient(ellipse at center,#1d8a56 0%,#12613f 65%,#0a422e 100%);box-shadow:inset 0 0 0 2px #c69a5b,inset 0 0 35px #001d12,0 7px 0 #342319;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.domino-chain{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;min-height:120px}
+.domino-chain>p{font-size:12px;color:#e6d8ad;text-align:center}
+.domino-tile{display:flex;align-items:center;justify-content:center;gap:0;width:54px;height:29px;border:1px solid #b9a67d;border-radius:5px;background:linear-gradient(145deg,#fffef1,#ded5bd);color:#171717;box-shadow:0 2px 4px #001b12;font-weight:900}
+.domino-tile span{flex:1;text-align:center;font:900 16px 'Arial';color:#181818}
+.domino-tile i{height:80%;width:1px;background:#786c55}
+.domino-ends{display:flex;justify-content:space-between;gap:8px;color:#f2e5c2;font-size:10px}
+.domino-ends span{color:#f5d78d}
+.domino-turns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.domino-board .turn-note{color:#e9dfc5}
+.domino-hand{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:12px 0;padding:12px 8px;border:1px solid #c9a96a55;border-radius:13px;background:#0b1512}
+.domino-choice{display:flex;align-items:center;gap:2px}
+.domino-choice>button:first-child{display:flex;align-items:center;width:66px;height:34px;padding:0;border:2px solid #e7d8ae;border-radius:5px;background:linear-gradient(145deg,#fffef1,#d9cfb5);color:#161616;box-shadow:0 3px 6px #0008;cursor:pointer}
+.domino-choice>button:first-child span{flex:1;text-align:center;font:900 18px Arial}
+.domino-choice>button:first-child i{height:80%;width:1px;background:#786c55}
+.domino-choice>button:last-child{width:22px;height:30px;border:1px solid #d4b879;border-radius:5px;background:#2a4937;color:#f6dfa6;cursor:pointer}
+.domino-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.domino-actions button{min-height:44px;border:1px solid #d7bd7d;border-radius:9px;background:#e6d4a5;color:#253d2b;font-weight:900;cursor:pointer}
+.domino-actions button:disabled{opacity:.35}
+.domino-board .uno-back{margin-top:24px}
+@media(max-width:390px){.domino-board{padding:10px}.domino-felt{padding:12px 6px;border-width:7px}.domino-tile{width:47px;height:27px}.domino-tile span{font-size:14px}.domino-choice>button:first-child{width:59px;height:32px}.domino-score{gap:4px}.domino-score b{font-size:9px}}
