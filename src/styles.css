@@ -159,3 +159,26 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
 .domino-actions button:disabled{opacity:.35}
 .domino-board .uno-back{margin-top:24px}
 @media(max-width:390px){.domino-board{padding:10px}.domino-felt{padding:12px 6px;border-width:7px}.domino-tile{width:47px;height:27px}.domino-tile span{font-size:14px}.domino-choice>button:first-child{width:59px;height:32px}.domino-score{gap:4px}.domino-score b{font-size:9px}}
+
+
+/* Dominó: peças em pé, com pontos tradicionais e sem seta lateral */
+.domino-chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;min-height:120px}
+.domino-tile{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;gap:0;width:42px;height:72px;flex:0 0 42px;padding:3px;border:2px solid #c8b98e;border-radius:7px;background:linear-gradient(145deg,#fffef3,#e4dbc2);box-shadow:0 2px 5px #001b12;color:#111}
+.domino-face{position:relative;display:block;flex:1;min-height:0}
+.domino-face i{position:absolute;width:5px;height:5px;border-radius:50%;background:#171717;transform:translate(-50%,-50%);box-shadow:0 0 1px #000}
+.domino-divider{display:block;flex:0 0 1px;width:100%;background:#84785f}
+.domino-piece-button{appearance:none;border:0;background:transparent;padding:0;display:block;cursor:pointer;border-radius:8px}
+.domino-piece-button:disabled{opacity:.48;cursor:default}
+.domino-piece-button:not(:disabled):active .domino-tile{transform:scale(.96)}
+.domino-hand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;justify-items:center;align-items:center}
+.domino-hand .domino-tile{width:100%;max-width:43px;height:74px;flex:none}
+.domino-hand .domino-face i{width:5px;height:5px}
+.domino-chain .domino-tile{width:37px;height:64px;flex-basis:37px}
+.domino-chain .domino-face i{width:4px;height:4px}
+.domino-choice{display:none}
+@media(max-width:390px){
+ .domino-hand{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 4px}
+ .domino-hand .domino-tile{max-width:39px;height:68px;padding:2px}
+ .domino-hand .domino-face i{width:4px;height:4px}
+ .domino-chain .domino-tile{width:34px;height:58px;flex-basis:34px}
+}
