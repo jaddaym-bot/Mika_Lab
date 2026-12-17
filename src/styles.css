@@ -928,7 +928,7 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
 
 /* Motor visual do dominó: posições absolutas calculadas pela sequência, nunca por flex-wrap */
 .domino-chain{display:block;position:relative;width:100%;min-height:130px;overflow:visible;flex:none}
-.domino-chain-track{position:relative;width:100%;height:calc(var(--domino-rows,1)*62px + 40px);min-height:130px}
+.domino-chain-track{position:relative;width:100%;height:calc(var(--domino-rows,1)*58px + 40px);min-height:130px}
 .domino-position{position:absolute;z-index:1;transform:translate(-50%,-50%);width:58px;height:30px;display:flex;align-items:center;justify-content:center}
 .domino-position .domino-tile{width:58px;height:30px;flex:none;display:flex;flex-direction:row;transform:none}
 .domino-position .domino-tile.domino-vertical{transform:rotate(90deg)}
