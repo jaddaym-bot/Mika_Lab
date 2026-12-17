@@ -182,3 +182,40 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
  .domino-hand .domino-face i{width:4px;height:4px}
  .domino-chain .domino-tile{width:34px;height:58px;flex-basis:34px}
 }
+
+
+/* Dominó: mão em duas fileiras, pedras com proporção confortável */
+.domino-hand{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:auto;
+  gap:12px 10px;
+  justify-items:center;
+  align-items:center;
+  width:100%;
+  box-sizing:border-box;
+  padding:16px 12px;
+  margin:14px 0;
+}
+.domino-hand .domino-piece-button{
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
+.domino-hand .domino-tile{
+  width:clamp(54px,15vw,66px);
+  max-width:66px;
+  height:clamp(94px,26vw,112px);
+  padding:5px;
+  border-width:2px;
+  border-radius:9px;
+  box-shadow:0 3px 7px #0008;
+}
+.domino-hand .domino-face i{width:7px;height:7px}
+.domino-hand .domino-divider{height:2px;flex-basis:2px}
+.domino-piece-button:not(:disabled):active .domino-tile{transform:scale(.97)}
+@media(max-width:390px){
+ .domino-hand{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 7px;padding:13px 8px}
+ .domino-hand .domino-tile{width:clamp(52px,14vw,60px);height:clamp(90px,24vw,102px)}
+ .domino-hand .domino-face i{width:6px;height:6px}
+}
