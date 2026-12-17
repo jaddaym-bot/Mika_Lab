@@ -323,3 +323,14 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
  .domino-path-row .domino-tile.board-tile{height:29px;padding:1px}
  .domino-path-row .domino-tile.board-tile .domino-face i{width:3.5px;height:3.5px}
 }
+
+
+.uno-wild-picker{display:flex;flex-direction:column;align-items:center;gap:12px;margin:14px 0;padding:16px;border:2px solid #f4d65e;border-radius:16px;background:#111827}
+.uno-wild-picker>strong{font-size:15px;color:#fff;text-align:center}
+.uno-wild-picker>div{display:grid;grid-template-columns:repeat(4,52px);gap:12px}
+.uno-wild-picker .uno-color{width:48px;height:48px;border:3px solid #fff;border-radius:50%;cursor:pointer;box-shadow:0 2px 7px #0008}
+.uno-wild-picker .uno-color.selected{outline:4px solid #f5d64e;outline-offset:3px;transform:scale(1.08)}
+.uno-wild-picker .primary{min-height:48px;width:100%;max-width:260px;font-weight:900}
+.uno-wild-picker .uno-cancel-wild{background:transparent;border:1px solid #9ca3af;border-radius:9px;color:#fff;padding:8px 18px}
+.uno-pile button:disabled{opacity:.45;cursor:not-allowed}
+.uno-pile button:not(:disabled){cursor:pointer;touch-action:manipulation}
