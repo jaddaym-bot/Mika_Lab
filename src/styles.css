@@ -924,3 +924,19 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
  .domino-path-row .domino-tile.board-tile.domino-double{flex-basis:25px !important;width:25px !important;min-width:25px !important;max-width:25px !important;height:43px !important}
  .domino-path-row .domino-tile.board-tile .domino-face i{width:3.5px;height:3.5px}
 }
+
+
+/* Motor visual do dominó: posições absolutas calculadas pela sequência, nunca por flex-wrap */
+.domino-chain{display:block;position:relative;width:100%;min-height:130px;overflow:visible;flex:none}
+.domino-chain-track{position:relative;width:100%;height:calc(var(--domino-rows,1)*62px + 40px);min-height:130px}
+.domino-position{position:absolute;z-index:1;transform:translate(-50%,-50%);width:58px;height:30px;display:flex;align-items:center;justify-content:center}
+.domino-position .domino-tile{width:58px;height:30px;flex:none;display:flex;flex-direction:row;transform:none}
+.domino-position .domino-tile.domino-vertical{transform:rotate(90deg)}
+.domino-position .domino-face{flex:1;min-width:0}
+.domino-position .domino-divider{width:1px;height:80%;flex:0 0 1px}
+.domino-position .domino-face i{width:5px;height:5px}
+@media(max-width:480px){
+ .domino-position{width:clamp(42px,14vw,58px);height:clamp(24px,7vw,30px)}
+ .domino-position .domino-tile{width:clamp(42px,14vw,58px);height:clamp(24px,7vw,30px)}
+ .domino-chain-track{height:calc(var(--domino-rows,1)*58px + 36px)}
+}
