@@ -504,3 +504,10 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
  .domino-path-row .domino-tile.board-tile.domino-double{flex-basis:24px;width:24px;min-width:24px;max-width:24px;height:42px}
  .domino-path-row .domino-tile.board-tile .domino-face i{width:3.5px;height:3.5px}
 }
+
+
+/* A primeira pedra começa sempre no centro do feltro */
+.domino-chain{position:relative;min-height:150px;display:flex;align-items:center;justify-content:center}
+.domino-empty-center{width:100%;min-height:110px;display:flex;align-items:center;justify-content:center;text-align:center;margin:0;padding:16px;color:#eadfbd}
+.domino-placement-layer:has(.ghost-center){justify-content:center;align-items:center}
+.domino-ghost-slot.ghost-center{width:92px;min-height:104px;border-color:#d9f58c;background:#b7f58b42}
