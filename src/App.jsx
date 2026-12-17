@@ -14,7 +14,7 @@ function buildDominoLayout(board){
     const col=reverse?cols-1-slot:slot;
     const vertical=corner&&index<board.length-1;
     const x=col*(100/(cols-1));
-    const y=row*pitchY+(vertical?0:0);
+    const y=row*pitchY+(vertical?tileW/2:0);
     return {tile,index,x,y,vertical,corner,reverse};
   });
 }
