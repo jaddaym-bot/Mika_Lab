@@ -334,3 +334,16 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
 .uno-wild-picker .uno-cancel-wild{background:transparent;border:1px solid #9ca3af;border-radius:9px;color:#fff;padding:8px 18px}
 .uno-pile button:disabled{opacity:.45;cursor:not-allowed}
 .uno-pile button:not(:disabled){cursor:pointer;touch-action:manipulation}
+
+
+/* Seleção de encaixe no próprio tabuleiro, com pedra-sombra */
+.domino-felt{position:relative}
+.domino-chain{position:relative}
+.domino-placement-layer{position:absolute;inset:8px 6px;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.domino-ghost-slot{pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:68px;min-height:86px;padding:6px 4px;border:2px dashed #c9f58a;border-radius:10px;background:#b7f58b38;color:#efffd7;box-shadow:0 0 16px #a7f45d88;animation:dominoGhostPulse 1.2s ease-in-out infinite alternate}
+.domino-ghost-slot .domino-tile{opacity:.48;filter:drop-shadow(0 0 5px #d6ff9a);transform:scale(.86)}
+.domino-ghost-slot span{font-size:8px;font-weight:1000;letter-spacing:.3px;text-align:center;text-shadow:0 1px 3px #000}
+.domino-ghost-slot:active{transform:scale(.94);background:#b7f58b70}
+.domino-cancel-placement{display:block;margin:8px auto;padding:8px 16px;border:1px solid #b5c78a;border-radius:9px;background:#173b2a;color:#f4e5bd;font-weight:800}
+@keyframes dominoGhostPulse{from{box-shadow:0 0 7px #a7f45d55}to{box-shadow:0 0 20px #a7f45dcc}}
+@media(max-width:390px){.domino-ghost-slot{width:58px;min-height:76px}.domino-ghost-slot span{font-size:7px}}
