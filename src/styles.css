@@ -1011,3 +1011,14 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
 .tower-suspended-floor.tower-dropping{animation:towerDropFall .52s cubic-bezier(.22,.68,.25,1) forwards!important;pointer-events:none}
 @keyframes towerDropFall{0%{top:22%;opacity:1}72%{top:72%;opacity:1}100%{top:78%;opacity:.92}}
 .tower-drop-button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+
+/* Tower Blocks: queda visível do andar ao tocar em SOLTAR */
+.tower-reference-scene .tower-suspended-floor.tower-falling{
+  animation:towerFloorDrop .52s cubic-bezier(.22,.72,.35,1) forwards;
+  pointer-events:none;
+}
+@keyframes towerFloorDrop{
+  0%{translate:0 0;opacity:1}
+  75%{opacity:1}
+  100%{translate:0 390px;opacity:.35}
+}
