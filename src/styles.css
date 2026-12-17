@@ -55,6 +55,62 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
 .uno-board .turn-note{font-size:14px;font-weight:600}
 @media(max-width:420px){.uno-board .uno-discard{width:102px;height:150px}.uno-board .hand-card{height:108px;flex-basis:66px;width:66px}.uno-board .uno-card>strong{font-size:48px}}
 
+
+/* Mão do UNO em duas fileiras, mantendo cartas com proporção natural */
+.uno-board .hand{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
+  overflow:visible;
+  min-width:0;
+  width:100%;
+  padding:12px 9px 14px;
+  margin:12px 0 0;
+  align-items:center;
+  justify-items:center;
+}
+.uno-board .hand-card{
+  width:100%;
+  max-width:76px;
+  min-width:0;
+  height:auto;
+  aspect-ratio:0.68;
+  min-height:104px;
+  max-height:116px;
+  flex:none;
+  padding:7px 4px;
+  border-width:3px;
+  border-radius:11px;
+  transform:none!important;
+}
+.uno-board .hand-card>small{
+  font-size:clamp(8px,2.5vw,10px);
+  white-space:nowrap;
+  overflow:hidden;
+  max-width:100%;
+  align-self:center;
+}
+.uno-board .hand-card>strong{
+  font-size:clamp(28px,8vw,42px);
+  line-height:1;
+}
+.uno-board .hand-card>strong::before{
+  width:88%;
+  height:60%;
+  left:6%;
+  top:20%;
+  border-width:1px;
+}
+@media(max-width:390px){
+  .uno-board .hand{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:10px 6px 12px}
+  .uno-board .hand-card{width:100%;max-width:70px;min-height:96px;max-height:108px;border-radius:10px}
+  .uno-board .hand-card>strong{font-size:clamp(26px,8vw,36px)}
+}
+@media(min-width:500px){
+  .uno-board .hand{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .uno-board .hand-card{max-width:82px}
+}
+
 /* Placar UNO e cartas responsivas sem rolagem horizontal */
 .uno-scoreboard{margin:12px 0 14px;padding:10px;border:1px solid #f5e77caa;border-radius:14px;background:#145b2caa}
 .uno-score-title{text-align:center;font-size:10px;font-weight:900;letter-spacing:1.4px;color:#fff5b2;margin-bottom:8px}
