@@ -643,3 +643,40 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
 @keyframes tileLeft{50%{transform:translate(-2px,-3px) rotate(-18deg)}}
 @keyframes tileRight{50%{transform:translate(2px,3px) rotate(18deg)}}
 @media(prefers-reduced-motion:reduce){.game-art:after,.art-bomb,.art-bomb em,.art-uno,.art-domino i,.art-domino em{animation:none}}
+
+
+/* Mais área útil: jogos ocupam melhor a tela sem rolagem horizontal */
+.room-view{width:min(100%,920px);max-width:920px;padding-inline:clamp(0px,2vw,18px)}
+.players-card{width:100%}
+.selection-panel{width:100%}
+.bomb-reference{max-width:900px;padding:clamp(14px,2.5vw,24px)}
+.bomb-field{min-height:unset;padding:clamp(14px,2.5vw,24px)}
+.bomb-number-field{grid-auto-rows:clamp(38px,6.2vw,66px);gap:clamp(2px,.8vw,8px)}
+.bomb-number{width:100%;height:100%;display:grid;place-items:center;border-radius:10px;background:#ffffff07;line-height:1}
+.bomb-number:hover{background:#ffffff14;transform:scale(1.08)}
+.bomb-score-row{gap:clamp(8px,1.6vw,16px)}
+.uno-board{max-width:900px;padding:clamp(16px,2.5vw,28px)}
+.uno-board .hand{flex-wrap:wrap;overflow:visible;justify-content:center;gap:clamp(8px,1.5vw,14px)}
+.uno-board .hand-card{flex:0 0 clamp(66px,10vw,92px);width:clamp(66px,10vw,92px);height:clamp(100px,15vw,136px)}
+.domino-board,.domino-table,.domino-hand{max-width:900px;width:100%}
+@media(min-width:641px){.room-view{margin:42px auto 70px}.players-card{padding:24px}.selection-panel{padding:26px}.bomb-number-field{grid-auto-rows:clamp(48px,5vw,72px)}}
+@media(max-width:640px){
+ .shell{padding-inline:10px}
+ .room-view{margin:24px auto 48px;padding-inline:0;width:100%}
+ .players-card{padding:14px;border-radius:14px}
+ .selection-panel{padding:14px;border-radius:14px}
+ .bomb-reference{width:100%;max-width:none;margin-top:8px;padding:12px;border-radius:18px}
+ .bomb-score-row{grid-template-columns:1fr 1fr;gap:8px}
+ .bomb-target-box{grid-column:1/-1;grid-row:1;flex-direction:row;justify-content:center;gap:10px;padding:7px}
+ .bomb-target-box strong{font-size:38px}
+ .bomb-player-card{min-height:112px;padding:9px 5px}
+ .bomb-avatar{width:38px;height:38px;font-size:17px}
+ .bomb-player-card strong{font-size:28px}
+ .bomb-countdown-card{margin:10px 0;padding:10px;gap:10px}
+ .bomb-field{padding:10px 8px 22px;border-radius:17px}
+ .bomb-number-field{grid-auto-rows:clamp(34px,9vw,48px);gap:2px}
+ .bomb-number{padding:0;border-radius:7px;text-shadow:0 0 7px currentColor}
+ .bomb-field-tip{font-size:8px;padding:6px 9px}
+ .uno-board{width:100%;padding:12px;border-width:4px}
+ .uno-board .hand-card{flex-basis:calc((100% - 24px)/4);width:calc((100% - 24px)/4);max-width:82px;height:112px}
+}
