@@ -347,3 +347,33 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
 .domino-cancel-placement{display:block;margin:8px auto;padding:8px 16px;border:1px solid #b5c78a;border-radius:9px;background:#173b2a;color:#f4e5bd;font-weight:800}
 @keyframes dominoGhostPulse{from{box-shadow:0 0 7px #a7f45d55}to{box-shadow:0 0 20px #a7f45dcc}}
 @media(max-width:390px){.domino-ghost-slot{width:58px;min-height:76px}.domino-ghost-slot span{font-size:7px}}
+
+
+/* Pedras dobradas (duplas) ficam atravessadas na sequência, em pé */
+.domino-path-row .domino-tile.board-tile.domino-double{
+  width:30px;
+  min-width:30px;
+  max-width:30px;
+  height:54px;
+  flex:0 0 30px;
+  flex-direction:column;
+  align-self:center;
+  padding:2px;
+}
+.domino-path-row .domino-tile.board-tile.domino-double .domino-face{
+  width:100%;
+  height:50%;
+  flex:1 1 50%;
+}
+.domino-path-row .domino-tile.board-tile.domino-double .domino-divider{
+  width:100%;
+  height:1px;
+  flex:0 0 1px;
+}
+.domino-path-row .domino-tile.board-tile.domino-double .domino-face i{width:4px;height:4px}
+@media(max-width:390px){
+ .domino-path-row .domino-tile.board-tile.domino-double{
+   width:27px;min-width:27px;max-width:27px;height:48px;flex-basis:27px
+ }
+ .domino-path-row .domino-tile.board-tile.domino-double .domino-face i{width:3.5px;height:3.5px}
+}
