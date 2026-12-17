@@ -252,3 +252,74 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
 .domino-side-picker>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .domino-side-picker button{min-height:48px;border:1px solid #d7bd7b;border-radius:10px;background:#f3dfaa;color:#173a29;font-weight:800;padding:8px 6px}
 .domino-side-picker .domino-cancel{margin-top:8px;min-height:34px;background:transparent;color:#e8d8ad;border-color:#647a62}
+
+
+/* Mesa de dominó em caminho contínuo tipo cobra */
+.domino-chain{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  min-height:120px;
+  padding:14px 8px;
+  box-sizing:border-box;
+  overflow-x:auto;
+}
+.domino-path-row{
+  position:relative;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:3px;
+  width:100%;
+  min-width:0;
+}
+.domino-path-row.snake-reverse{flex-direction:row-reverse}
+.domino-path-row .domino-tile.board-tile{
+  display:flex;
+  flex-direction:row;
+  align-items:stretch;
+  justify-content:stretch;
+  flex:1 1 0;
+  width:0;
+  max-width:58px;
+  min-width:0;
+  height:32px;
+  padding:2px;
+  border:1.5px solid #d7c79a;
+  border-radius:5px;
+  gap:0;
+  background:linear-gradient(145deg,#fffef3,#e8dfc7);
+}
+.domino-path-row .domino-tile.board-tile .domino-face{flex:1;min-width:0}
+.domino-path-row .domino-tile.board-tile .domino-divider{width:1px;height:100%;flex:0 0 1px}
+.domino-path-row .domino-tile.board-tile .domino-face i{width:4px;height:4px}
+.domino-path-row.snake-reverse .domino-tile.board-tile{transform:rotate(180deg)}
+.domino-path-row.snake-forward:after,
+.domino-path-row.snake-reverse:after{
+  content:"";
+  position:absolute;
+  width:9px;
+  height:9px;
+  border:2px solid #e2c77f;
+  border-top:0;
+  border-left:0;
+  bottom:-8px;
+  right:2px;
+  border-radius:0 0 5px 0;
+  opacity:.9;
+}
+.domino-path-row.snake-reverse:after{
+  right:auto;
+  left:2px;
+  transform:rotate(90deg);
+}
+@media(max-width:390px){
+ .domino-chain{padding:12px 5px;gap:9px}
+ .domino-path-row{gap:2px}
+ .domino-path-row .domino-tile.board-tile{height:29px;padding:1px}
+ .domino-path-row .domino-tile.board-tile .domino-face i{width:3.5px;height:3.5px}
+}
