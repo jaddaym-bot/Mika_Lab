@@ -432,3 +432,75 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
  .domino-straight-row .domino-tile.board-tile.domino-double{flex-basis:27px;width:27px;min-width:27px;max-width:27px;height:44px}
  .domino-straight-row .domino-tile.board-tile .domino-face i{width:3.5px;height:3.5px}
 }
+
+
+/* Caminho serpenteado do dominó: cada fileira continua na ponta da anterior */
+.domino-chain{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ align-items:stretch;
+ overflow:visible;
+ padding:14px 8px;
+}
+.domino-path-row{
+ display:flex;
+ flex-flow:row nowrap;
+ align-items:center;
+ justify-content:space-between;
+ gap:3px;
+ width:100%;
+ min-width:0;
+ min-height:58px;
+}
+.domino-path-row.snake-forward{flex-direction:row}
+.domino-path-row.snake-reverse{flex-direction:row-reverse}
+.domino-path-row .domino-tile.board-tile{
+ flex:1 1 0;
+ width:auto;
+ min-width:0;
+ max-width:58px;
+ height:30px;
+ transform:none;
+}
+.domino-path-row.snake-reverse .domino-tile.board-tile:not(.domino-double){transform:rotate(180deg)}
+.domino-path-row .domino-tile.board-tile.domino-double{
+ flex:0 0 27px;
+ width:27px;
+ min-width:27px;
+ max-width:27px;
+ height:48px;
+ flex-direction:column;
+ align-self:center;
+}
+.domino-path-row .domino-tile.board-tile.domino-double .domino-face{
+ width:100%;
+ height:50%;
+ flex:1 1 50%;
+}
+.domino-path-row .domino-tile.board-tile.domino-double .domino-divider{
+ width:100%;
+ height:1px;
+ flex:0 0 1px;
+}
+.domino-path-row .domino-tile.board-tile .domino-face i{width:4px;height:4px}
+.domino-path-row:before{
+ content:"";
+ position:absolute;
+ width:8px;height:8px;
+ border-right:2px solid #e2c77f;
+ border-bottom:2px solid #e2c77f;
+ bottom:-9px;
+ right:1px;
+ opacity:.95;
+}
+.domino-path-row.snake-reverse:before{
+ right:auto;left:1px;transform:rotate(90deg)
+}
+@media(max-width:390px){
+ .domino-chain{padding:10px 4px;gap:8px}
+ .domino-path-row{gap:2px;min-height:52px}
+ .domino-path-row .domino-tile.board-tile{height:27px;padding:1px}
+ .domino-path-row .domino-tile.board-tile.domino-double{flex-basis:24px;width:24px;min-width:24px;max-width:24px;height:42px}
+ .domino-path-row .domino-tile.board-tile .domino-face i{width:3.5px;height:3.5px}
+}
