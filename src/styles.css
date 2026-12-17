@@ -245,3 +245,10 @@ button:disabled{opacity:.55;cursor:wait}.room-heading{display:flex;align-items:c
  .domino-ends{gap:4px}
  .domino-open-end small{font-size:7px}
 }
+
+
+.domino-side-picker{margin:12px 0;padding:14px;border:1px solid #e6ce8b;border-radius:14px;background:#102d20;color:#f8e8bd;text-align:center}
+.domino-side-picker>strong{display:block;font-size:13px;line-height:1.4;margin-bottom:10px}
+.domino-side-picker>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.domino-side-picker button{min-height:48px;border:1px solid #d7bd7b;border-radius:10px;background:#f3dfaa;color:#173a29;font-weight:800;padding:8px 6px}
+.domino-side-picker .domino-cancel{margin-top:8px;min-height:34px;background:transparent;color:#e8d8ad;border-color:#647a62}
