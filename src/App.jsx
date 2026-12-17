@@ -5,7 +5,7 @@ import { supabase, isConfigured } from './supabase.js';
 
 const PIP_LAYOUTS={0:[],1:[[50,50]],2:[[25,25],[75,75]],3:[[25,25],[50,50],[75,75]],4:[[25,25],[75,25],[25,75],[75,75]],5:[[25,25],[75,25],[50,50],[25,75],[75,75]],6:[[25,20],[75,20],[25,50],[75,50],[25,80],[75,80]]};
 function DominoFace({value}){return <span className="domino-face">{(PIP_LAYOUTS[value]||[]).map(([x,y],i)=><i key={i} style={{left:x+'%',top:y+'%'}} />)}</span>}
-function DominoTile({tile,board=false}){return <div className={'domino-tile '+(board?'board-tile':'')}><DominoFace value={tile.a}/><span className="domino-divider"/><DominoFace value={tile.b}/></div>}
+function DominoTile({tile,board=false}){return <div className={'domino-tile '+(board?'board-tile ':'')+(board&&tile.a===tile.b?'domino-double':'')}><DominoFace value={tile.a}/><span className="domino-divider"/><DominoFace value={tile.b}/></div>}
 
 export default function App() {
   const [roomCode,setRoomCode]=useState(''),[playerName,setPlayerName]=useState(''),[notice,setNotice]=useState('');
